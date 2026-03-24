@@ -10,7 +10,7 @@ XY 스케일을 지원하는 커스텀 `HairDef`입니다. 바닐라 `HairDef`�
 |---|---|---|---|
 | `scale` | `Vector2` | (1, 1) | 헤어의 X, Y 스케일 팩터 |
 
-### 사용 예시 (RWMod-Vivi)
+### 사용 예시
 
 ```xml
 <HairDef ParentName="ViviHairBase" Class="RPEF.ScaleableHairDef">
@@ -78,7 +78,6 @@ RWMod-Vivi에서는 투사체(Needle)에 C# 코드를 통해 사용됩니다:
 ### 주의사항
 
 - `tickerType`이 `Normal`이어야 정상 작동합니다
-- 내부적으로 `LineRendererManager`의 싱글톤 `LineRenderer`를 사용하여 메시를 생성합니다
 
 ## ThinkNode_ConditionalRace
 
@@ -90,7 +89,7 @@ RWMod-Vivi에서는 투사체(Needle)에 C# 코드를 통해 사용됩니다:
 |---|---|---|
 | `races` | `List<ThingDef>` | 허용된 종족 목록 |
 
-### 사용 예시 (RWMod-Vivi)
+### 사용 예시
 
 Vivi 종족만 실행하는 AI 행동 (알 낳기, 에버플라워 텔레포트):
 
