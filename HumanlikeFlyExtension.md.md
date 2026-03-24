@@ -60,7 +60,7 @@
 <alwaysFlyIfDrafted>true</alwaysFlyIfDrafted>
 ```
 
-## 비행 가능 조건 (CheckCanEverFly)
+## 비행 가능 조건
 
 다음 조건을 모두 만족해야 비행이 가능합니다:
 
