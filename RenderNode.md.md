@@ -20,30 +20,71 @@
 | `allowsMutantOverride` | `bool` | true | Anomaly 뮤턴트 오버라이드 허용 여부 |
 | `allowCreepJoinerOverride` | `bool` | true | Anomaly CreepJoiner 오버라이드 허용 여부 |
 
-#### XML 예시
+XML 형식은 `<BodyTypeDef>텍스처경로</BodyTypeDef>`입니다.
+
+#### 사용 예시 (RWMod-Vivi)
 
 ```xml
-<PawnRenderNodeProperties_BodyOverride>
+<li Class="RPEF.PawnRenderNodeProperties_BodyOverride">
+  <debugLabel>Body</debugLabel>
   <nodeClass>RPEF.PawnRenderNode_BodyOverride</nodeClass>
+  <workerClass>PawnRenderNodeWorker_Body</workerClass>
+  <tagDef>Body</tagDef>
+  <skipFlag>Body</skipFlag>
+  <colorType>Skin</colorType>
+  <useRottenColor>true</useRottenColor>
+  <useSkinShader>true</useSkinShader>
+
   <nakedGraphicPathOverrides>
-    <!-- <BodyTypeDef>텍스처경로</BodyTypeDef> -->
-    <Thin>MyRace/Bodies/Thin</Thin>
-    <Female>MyRace/Bodies/Female</Female>
+    <Thin>Things/Pawn/Vivi/Body/Naked_Thin</Thin>
+    <Female>Things/Pawn/Vivi/Body/Naked_Female</Female>
+    <Baby>Things/Pawn/Vivi/Body/Naked_Baby</Baby>
+    <Child>Things/Pawn/Vivi/Body/Naked_Child</Child>
   </nakedGraphicPathOverrides>
-  <rottingGraphicPathOverrides>
-    <Thin>MyRace/Bodies/Thin_Rotting</Thin>
-  </rottingGraphicPathOverrides>
-</PawnRenderNodeProperties_BodyOverride>
+</li>
+```
+
+#### 사용 예시 (RWMod-NewPaniel)
+
+```xml
+<li Class="RPEF.PawnRenderNodeProperties_BodyOverride">
+  <debugLabel>Body</debugLabel>
+  <nodeClass>RPEF.PawnRenderNode_BodyOverride</nodeClass>
+  <workerClass>PawnRenderNodeWorker_Body</workerClass>
+  <tagDef>Body</tagDef>
+  <skipFlag>Body</skipFlag>
+  <colorType>Skin</colorType>
+  <useRottenColor>true</useRottenColor>
+  <useSkinShader>true</useSkinShader>
+
+  <nakedGraphicPathOverrides>
+    <Female>Paniel/Body/Naked_Female</Female>
+  </nakedGraphicPathOverrides>
+</li>
 ```
 
 ### PawnRenderNode_HeadMesh
 
 커스텀 헤드 메시를 렌더링합니다. `PawnRenderNode_Head`를 상속하며, 폰의 색상을 적용한 `Graphic_Multi`를 반환합니다.
 
+#### 사용 예시 (RWMod-NewPaniel)
+
+수면 시 감은 눈 오버레이 렌더링 (`PawnRenderNodeWorker_ClosedEye`와 함께 사용):
+
 ```xml
 <li>
+  <debugLabel>SleepFace</debugLabel>
   <nodeClass>RPEF.PawnRenderNode_HeadMesh</nodeClass>
-  <!-- PawnRenderNode_Head의 표준 프로퍼티 사용 -->
+  <workerClass>RPEF.PawnRenderNodeWorker_ClosedEye</workerClass>
+  <texPath>Paniel/Heads/PNSleep/PNSleep</texPath>
+  <colorType>Skin</colorType>
+  <parentTagDef>Head</parentTagDef>
+  <baseLayer>70</baseLayer>
+  <drawData>
+    <defaultData>
+      <layer>0.3</layer>
+    </defaultData>
+  </drawData>
 </li>
 ```
 
@@ -51,10 +92,18 @@
 
 아기/신생아 라이프 스테이지에서도 헤어를 항상 렌더링하는 노드입니다. 바닐라에서는 아기 단계에서 헤어가 표시되지 않지만, 이 노드를 사용하면 모든 단계에서 표시됩니다.
 
+#### 사용 예시 (RWMod-Vivi)
+
+`PawnRenderNodeWorker_CustomHair`와 함께 사용하여 `ScaleableHairDef`의 스케일도 적용:
+
 ```xml
 <li>
+  <debugLabel>Hair</debugLabel>
   <nodeClass>RPEF.PawnRenderNode_HairConstant</nodeClass>
-  <!-- PawnRenderNode_Hair의 표준 프로퍼티 사용 -->
+  <workerClass>RPEF.PawnRenderNodeWorker_CustomHair</workerClass>
+  <rotDrawMode>Fresh, Rotting</rotDrawMode>
+  <colorType>Hair</colorType>
+  <baseLayer>62</baseLayer>
 </li>
 ```
 
@@ -66,25 +115,11 @@
 
 ### PawnRenderNodeWorker_CustomHair
 
-`ScaleableHairDef`의 XY 스케일을 적용하는 헤어 렌더링 워커입니다. 폰의 헤어가 `ScaleableHairDef` 타입인 경우 지정된 스케일 팩터를 적용합니다.
-
-```xml
-<li>
-  <workerClass>RPEF.PawnRenderNodeWorker_CustomHair</workerClass>
-  <!-- ... -->
-</li>
-```
+`ScaleableHairDef`의 XY 스케일을 적용하는 헤어 렌더링 워커입니다. 폰의 헤어가 `ScaleableHairDef` 타입인 경우 지정된 스케일 팩터를 적용합니다. 위의 `PawnRenderNode_HairConstant` 예시를 참고하세요.
 
 ### PawnRenderNodeWorker_ClosedEye
 
-폰이 죽거나, 다운되거나, 잠자는 상태일 때만 렌더링되는 워커입니다. 감은 눈 텍스처 표시용으로 사용합니다.
-
-```xml
-<li>
-  <workerClass>RPEF.PawnRenderNodeWorker_ClosedEye</workerClass>
-  <!-- 폰이 사망/다운/수면 상태일 때만 표시 -->
-</li>
-```
+폰이 죽거나, 다운되거나, 잠자는 상태일 때만 렌더링되는 워커입니다. 감은 눈 텍스처 표시용으로 사용합니다. 위의 `PawnRenderNode_HeadMesh` 예시를 참고하세요.
 
 ### PawnRenderNodeWorker_BodyTypeDrawData
 
@@ -98,28 +133,75 @@
 |---|---|---|
 | `bodyTypeDrawData` | `List<BodyTypeDrawData>` | 체형별 DrawData 목록 |
 
-#### XML 예시
+XML 형식은 `<BodyTypeDef>DrawData</BodyTypeDef>`입니다.
+
+#### 사용 예시 (RWMod-Vivi)
+
+헤드 위치를 체형별로 조정하며, `PawnRenderSubWorker_LifeStageBodySizeFactor`와 함께 사용:
 
 ```xml
-<li>
+<li Class="RPEF.PawnRenderNodeProperties_BodyTypeDrawData">
+  <debugLabel>HeadBase</debugLabel>
   <workerClass>RPEF.PawnRenderNodeWorker_BodyTypeDrawData</workerClass>
-  <nodeClass><!-- 원하는 노드 클래스 --></nodeClass>
-  <propClass>RPEF.PawnRenderNodeProperties_BodyTypeDrawData</propClass>
+  <subworkerClasses>
+    <li>RPEF.PawnRenderSubWorker_LifeStageBodySizeFactor</li>
+  </subworkerClasses>
   <bodyTypeDrawData>
-    <!-- <BodyTypeDef>DrawData</BodyTypeDef> -->
-    <Thin>
-      <dataWest>
-        <offset>(0.1, 0, -0.05)</offset>
-      </dataWest>
+    <Baby>
+      <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+      <defaultData>
+        <offset>(0, 0, 0.04)</offset>
+      </defaultData>
       <dataEast>
-        <offset>(-0.1, 0, -0.05)</offset>
+        <offset>(-0.05, 0, 0.04)</offset>
       </dataEast>
-      <scale>0.9</scale>
+      <dataNorth>
+        <offset>(0, 0.017308, 0.04)</offset>
+      </dataNorth>
+      <scale>0.75</scale>
+    </Baby>
+    <Child>
+      <scaleOffsetByBodySize>true</scaleOffsetByBodySize>
+      <defaultData>
+        <offset>(0, 0, 0.04)</offset>
+      </defaultData>
+      <dataEast>
+        <offset>(-0.03, 0, 0.04)</offset>
+      </dataEast>
+      <dataNorth>
+        <offset>(0, 0.017308, 0.04)</offset>
+      </dataNorth>
+      <scale>0.75</scale>
+    </Child>
+    <Thin>
+      <defaultData>
+        <offset>(0, 0, 0.001)</offset>
+      </defaultData>
+      <dataNorth>
+        <offset>(0, 0.017308, 0.001)</offset>
+      </dataNorth>
     </Thin>
     <Female>
-      <scale>0.95</scale>
+      <defaultData>
+        <offset>(0, 0, 0.001)</offset>
+      </defaultData>
+      <dataNorth>
+        <offset>(0, 0.017308, 0.001)</offset>
+      </dataNorth>
     </Female>
   </bodyTypeDrawData>
+  <useGraphic>false</useGraphic>
+  <useBodyPartAnchor>false</useBodyPartAnchor>
+  <tagDef>Head</tagDef>
+  <parentTagDef>Body</parentTagDef>
+  <drawData>
+    <dataNorth>
+      <offset>(0, 0.017308, 0.001)</offset>
+    </dataNorth>
+    <defaultData>
+      <offset>(0, 0, 0.001)</offset>
+    </defaultData>
+  </drawData>
 </li>
 ```
 
@@ -129,10 +211,12 @@
 
 라이프 스테이지의 `bodySizeFactor`에 따라 렌더 오프셋을 스케일링합니다. `sqrt(bodySizeFactor)`를 오프셋에 곱합니다.
 
+위의 `PawnRenderNodeWorker_BodyTypeDrawData` 예시처럼 `subworkerClasses`에 추가하여 사용합니다:
+
 ```xml
-<li>
-  <subworkerClass>RPEF.PawnRenderSubWorker_LifeStageBodySizeFactor</subworkerClass>
-</li>
+<subworkerClasses>
+  <li>RPEF.PawnRenderSubWorker_LifeStageBodySizeFactor</li>
+</subworkerClasses>
 ```
 
 ### PawnRenderSubWorker_DrawByDevelopmentStage (추상 클래스)
