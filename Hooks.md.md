@@ -15,7 +15,7 @@ XML로 기존 Def의 동작을 변경하는 `DefModExtension` 훅들입니다. �
 | `defaultBodyTypeGraphicOverride` | `BodyTypeDef` | 기본 체형 그래픽 오버라이드 (매칭되는 특정 오버라이드가 없을 때 사용) |
 | `bodyTypeGraphicOverride` | `List<BodyTypeGraphicOverride>` | 체형별 그래픽 리매핑 목록 |
 
-### 사용 예시 (RWMod-Vivi)
+### 사용 예시
 
 Vivi 종족은 Female/Thin 체형만 사용하므로, 모든 의류 그래픽을 해당 체형으로 리매핑합니다:
 
@@ -75,7 +75,7 @@ Vivi 종족은 Female/Thin 체형만 사용하므로, 모든 의류 그래픽을
 |---|---|---|
 | `billOverrideType` | `Type` | `Bill`을 상속하는 커스텀 Bill 클래스 타입 |
 
-### 사용 예시 (RWMod-Vivi)
+### 사용 예시
 
 비비크림 제작 레시피에서 음식 소모가 있는 커스텀 Bill 사용:
 
@@ -96,7 +96,7 @@ Vivi 종족은 Female/Thin 체형만 사용하므로, 모든 의류 그래픽을
 
 ## PawnGeneratorRaceHook
 
-**대상**: `ThingDef` (종족 정의)
+**대상**: `ThingDef`
 
 폰 생성 시 체형, 유전자, 관계 확률, 성인 나이 등을 커스터마이징합니다.
 
@@ -112,7 +112,7 @@ Vivi 종족은 Female/Thin 체형만 사용하므로, 모든 의류 그래픽을
 | `hairColorGeneOverrides` | `List<GeneOverrideData>` | null | 머리 색상 유전자 가중치 오버라이드 |
 | `relationChanceMultiplier` | `List<RelationChanceMultiplierData>` | null | 관계 발생 확률 배율 |
 
-### 사용 예시 (RWMod-Vivi)
+### 사용 예시
 
 ```xml
 <li Class="RPEF.PawnGeneratorRaceHook">
@@ -158,7 +158,7 @@ Vivi 종족은 Female/Thin 체형만 사용하므로, 모든 의류 그래픽을
 </li>
 ```
 
-### 사용 예시 (RWMod-NewPaniel)
+### 사용 예시
 
 ```xml
 <li Class="RPEF.PawnGeneratorRaceHook">
@@ -203,7 +203,7 @@ Vivi 종족은 Female/Thin 체형만 사용하므로, 모든 의류 그래픽을
 |---|---|---|
 | `replaceHooks` | `List<PawnKindReplaceHook>` | 대체 PawnKindDef 목록과 가중치 |
 
-### 사용 예시 (RWMod-Vivi)
+### 사용 예시
 
 ```xml
 <!-- VV_ViviTribesman 생성 시 확률적으로 다른 PawnKind로 대체 -->
@@ -234,7 +234,7 @@ Vivi 종족은 Female/Thin 체형만 사용하므로, 모든 의류 그래픽을
 |---|---|---|
 | `mapGeneratorDef` | `MapGeneratorDef` | 커스텀 맵 생성기 |
 
-### 사용 예시 (RWMod-Vivi)
+### 사용 예시
 
 ```xml
 <FactionDef>
@@ -260,7 +260,7 @@ Vivi 종족은 Female/Thin 체형만 사용하므로, 모든 의류 그래픽을
 |---|---|---|
 | `continueMemberKindOverride` | `PawnKindDef` | 오버라이드할 PawnKindDef |
 
-### 사용 예시 (RWMod-Vivi)
+### 사용 예시
 
 ```xml
 <FactionDef>
