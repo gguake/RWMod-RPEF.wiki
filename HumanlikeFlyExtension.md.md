@@ -71,14 +71,14 @@
 <alwaysFlyIfDrafted>true</alwaysFlyIfDrafted>
 ```
 
-## 비행 가능 조건 (CheckCanEverFly)
+## 비행 가능 조건
 
 다음 조건을 모두 만족해야 비행이 가능합니다:
 
 1. 현재 라이프 스테이지에 해당하는 `animationData`가 존재
 2. `requireBodyParts`에 지정된 모든 신체 부위가 존재 (결손되지 않음)
 
-## 전체 예시 (RWMod-Vivi)
+## 전체 예시
 
 ```xml
 <ThingDef ParentName="BasePawn">
