@@ -218,7 +218,3 @@ XML 형식은 `<BodyTypeDef>DrawData</BodyTypeDef>`입니다.
   <li>RPEF.PawnRenderSubWorker_LifeStageBodySizeFactor</li>
 </subworkerClasses>
 ```
-
-### PawnRenderSubWorker_DrawByDevelopmentStage (추상 클래스)
-
-특정 발달 단계에서만 렌더링하는 서브워커의 베이스 클래스입니다. `DevelopmentalStage` 프로퍼티를 구현하여 대상 단계를 지정해야 합니다.
