@@ -10,21 +10,26 @@ XY 스케일을 지원하는 커스텀 `HairDef`입니다. 바닐라 `HairDef`�
 |---|---|---|---|
 | `scale` | `Vector2` | (1, 1) | 헤어의 X, Y 스케일 팩터 |
 
-### XML 예시
+### 사용 예시 (RWMod-Vivi)
 
 ```xml
-<RPEF.ScaleableHairDef>
-  <defName>MyRace_LongHair</defName>
-  <label>long hair</label>
-  <texPath>MyRace/Hair/LongHair</texPath>
-  <styleTags>
-    <li>MyRaceHair</li>
-  </styleTags>
-  <scale>(1.2, 1.5)</scale>
-</RPEF.ScaleableHairDef>
+<HairDef ParentName="ViviHairBase" Class="RPEF.ScaleableHairDef">
+  <defName>VV_HairH</defName>
+  <label>vivi hairH</label>
+  <texPath>Things/Pawn/Vivi/Hairs/HairH</texPath>
+  <scale>(1.333333, 1.333333)</scale>
+</HairDef>
 ```
 
-이 Def를 사용하려면 렌더 트리에서 `PawnRenderNodeWorker_CustomHair` 워커를 사용해야 합니다.
+이 Def를 사용하려면 렌더 트리에서 `PawnRenderNodeWorker_CustomHair` 워커를 사용해야 합니다:
+
+```xml
+<li>
+  <nodeClass>RPEF.PawnRenderNode_HairConstant</nodeClass>
+  <workerClass>RPEF.PawnRenderNodeWorker_CustomHair</workerClass>
+  <!-- ... -->
+</li>
+```
 
 ## CompTrailRenderer
 
@@ -43,16 +48,18 @@ XY 스케일을 지원하는 커스텀 `HairDef`입니다. 바닐라 `HairDef`�
 | `maxTrailPoint` | `int` | 10 | 최대 트레일 포인트 수 |
 | `refreshIntervalTicks` | `int` | 30 | 업데이트 간격 (틱) |
 
-### XML 예시
+### 사용 예시
+
+RWMod-Vivi에서는 투사체(Needle)에 C# 코드를 통해 사용됩니다:
 
 ```xml
 <ThingDef>
-  <defName>MyTrailedThing</defName>
+  <defName>VV_NeedleProjectile</defName>
   <tickerType>Normal</tickerType> <!-- tickerType이 Normal이어야 합니다 -->
   <!-- ... -->
   <comps>
     <li Class="RPEF.CompProperties_TrailRenderer">
-      <texPath>MyRace/Effects/Trail</texPath>
+      <texPath>Effects/Trail</texPath>
       <shader>Cutout</shader>
       <color>(0.5, 0.8, 1.0, 0.7)</color>
       <widthCurve>
@@ -83,20 +90,22 @@ XY 스케일을 지원하는 커스텀 `HairDef`입니다. 바닐라 `HairDef`�
 |---|---|---|
 | `races` | `List<ThingDef>` | 허용된 종족 목록 |
 
-### XML 예시
+### 사용 예시 (RWMod-Vivi)
+
+Vivi 종족만 실행하는 AI 행동 (알 낳기, 에버플라워 텔레포트):
 
 ```xml
-<ThinkNode_ConditionalRace>
+<!-- ThinkTree 패치로 기존 ThinkTree에 삽입 -->
+<li Class="RPEF.ThinkNode_ConditionalRace">
+  <priority>10</priority>
   <races>
-    <li>MyCustomRace</li>
+    <li>VV_Vivi</li>
   </races>
   <subNodes>
-    <!-- 이 종족일 때만 실행되는 ThinkNode들 -->
-    <li Class="ThinkNode_Priority">
-      <!-- ... -->
-    </li>
+    <li Class="VVRace.JobGiver_LayViviEgg" />
+    <li Class="VVRace.JobGiver_TryTeleportEverflower" />
   </subNodes>
-</ThinkNode_ConditionalRace>
+</li>
 ```
 
 폰의 `def`가 `races` 목록에 포함되어 있으면 `Satisfied()`가 `true`를 반환하고, 그렇지 않으면 `false`를 반환하여 하위 노드가 실행되지 않습니다.
