@@ -16,7 +16,7 @@ RimWorld의 `XmlInheritance` 시스템에 Harmony 패치를 적용하여, XML �
 
 하위 노드에 `ImportPath` 어트리뷰트를 지정하면, 해당 XPath 경로의 콘텐츠가 현재 노드에 병합됩니다.
 
-### 실제 사용 예시 (RWMod-Vivi)
+### 실제 사용 예시
 
 Human 종족의 hediffGiverSets와 recipes를 Vivi 종족에 임포트:
 
