@@ -6,6 +6,24 @@
 
 Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExtension`으로 부착합니다. 런타임에 RPEF가 Harmony 패치를 통해 자동으로 제약을 검사합니다.
 
+## 규칙 플래그
+
+| 플래그 | 설명 |
+|---|---|
+| `OnApplyPawn` | Def를 폰에 적용할 때 검사 (예: 의류 착용 시 폰의 종족 확인) |
+| `OnAppliedPawn` | 폰이 이미 보유한 것에 대해 새로운 Def 적용 시 검사 (예: 종족 제약이 있는 폰에게 다른 의류 착용 시도) |
+| `Exclusive` | `OnApplyPawn + OnAppliedPawn` 양방향 검사 |
+
+기본값은 `OnApplyPawn`입니다.
+
+## 제약 타입
+
+| 타입 | 설명 |
+|---|---|
+| `NoOp` | 항상 통과 (제약 없음) |
+| `Required` / `Whitelist` | 목록에 포함된 경우만 통과 |
+| `Conflict` / `Blacklist` | 목록에 포함되지 않은 경우만 통과 |
+
 ## ConstraintDef 정의
 
 ### 단일 제약
@@ -202,24 +220,6 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
   </modExtensions>
 </ThingDef>
 ```
-
-## 규칙 플래그
-
-| 플래그 | 설명 |
-|---|---|
-| `OnApplyPawn` | Def를 폰에 적용할 때 검사 (예: 의류 착용 시 폰의 종족 확인) |
-| `OnAppliedPawn` | 폰이 이미 보유한 것에 대해 새로운 Def 적용 시 검사 (예: 종족 제약이 있는 폰에게 다른 의류 착용 시도) |
-| `Exclusive` | `OnApplyPawn + OnAppliedPawn` 양방향 검사 |
-
-기본값은 `OnApplyPawn`입니다.
-
-## 제약 타입
-
-| 타입 | 설명 |
-|---|---|
-| `NoOp` | 항상 통과 (제약 없음) |
-| `Required` / `Whitelist` | 목록에 포함된 경우만 통과 |
-| `Conflict` / `Blacklist` | 목록에 포함되지 않은 경우만 통과 |
 
 ## Constraint 구현 목록
 
