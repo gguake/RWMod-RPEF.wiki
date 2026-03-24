@@ -18,7 +18,7 @@
 
 ## 필드 목록
 
-### thoughtReplacer — 생각 교체
+### thoughtReplacer
 
 특정 생각(Thought)을 다른 생각으로 교체합니다. 해당 종족의 폰이 원래 생각을 획득하려 할 때, 지정된 대체 생각으로 바뀝니다.
 
@@ -32,7 +32,7 @@
 
 XML 형식은 `<새ThoughtDef>원래ThoughtDef</새ThoughtDef>`입니다.
 
-### sterile — 불임
+### sterile
 
 `true`로 설정하면 해당 종족은 번식 불가 상태가 됩니다.
 
@@ -40,7 +40,7 @@ XML 형식은 `<새ThoughtDef>원래ThoughtDef</새ThoughtDef>`입니다.
 <sterile>true</sterile>
 ```
 
-### growthMomentAgeOverride — 성장 이벤트 나이 오버라이드
+### growthMomentAgeOverride
 
 성장 이벤트가 발생하는 나이를 커스텀으로 지정합니다. 바닐라 기본값(3, 7, 13) 대신 사용됩니다.
 
@@ -52,7 +52,7 @@ XML 형식은 `<새ThoughtDef>원래ThoughtDef</새ThoughtDef>`입니다.
 </growthMomentAgeOverride>
 ```
 
-### growthPointFactorCurve — 성장 포인트 팩터 커브
+### growthPointFactorCurve
 
 생물학적 나이에 따른 성장 포인트 배율 커브입니다. `SimpleCurve` 형식으로 지정합니다.
 
@@ -66,7 +66,7 @@ XML 형식은 `<새ThoughtDef>원래ThoughtDef</새ThoughtDef>`입니다.
 </growthPointFactorCurve>
 ```
 
-### romanceFrequencyWeight — 로맨스 빈도 가중치
+### romanceFrequencyWeight
 
 로맨스 시도 빈도를 조절합니다. 기본값 `1`. 값이 높을수록 로맨스를 더 자주 시도합니다.
 
@@ -74,7 +74,7 @@ XML 형식은 `<새ThoughtDef>원래ThoughtDef</새ThoughtDef>`입니다.
 <romanceFrequencyWeight>0.5</romanceFrequencyWeight>
 ```
 
-### romanceSuccessChanceMultiplierAsInitiator — 로맨스 성공률 (시도자)
+### romanceSuccessChanceMultiplierAsInitiator
 
 이 종족이 로맨스를 시도할 때의 성공 확률 배율입니다. 기본값 `1`.
 
@@ -82,7 +82,7 @@ XML 형식은 `<새ThoughtDef>원래ThoughtDef</새ThoughtDef>`입니다.
 <romanceSuccessChanceMultiplierAsInitiator>1.2</romanceSuccessChanceMultiplierAsInitiator>
 ```
 
-### romanceSuccessChanceMultiplierAsRecipient — 로맨스 성공률 (대상)
+### romanceSuccessChanceMultiplierAsRecipient
 
 이 종족이 로맨스 대상일 때의 성공 확률 배율입니다. 기본값 `1`.
 
