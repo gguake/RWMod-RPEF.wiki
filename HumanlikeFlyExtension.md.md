@@ -20,8 +20,7 @@
 
 ## 필드 목록
 
-### animationData — 라이프 스테이지별 비행 애니메이션
-
+### animationData
 각 라이프 스테이지에 대해 4방향 비행 애니메이션을 지정합니다.
 
 ```xml
@@ -45,8 +44,7 @@
 
 해당 라이프 스테이지에 `animationData`가 없으면 비행이 비활성화됩니다.
 
-### requireBodyParts — 비행 필수 신체 부위
-
+### requireBodyParts
 비행에 필요한 신체 부위를 지정합니다. 목록에 있는 신체 부위가 하나라도 없으면 비행 불가입니다.
 
 ```xml
@@ -55,8 +53,7 @@
 </requireBodyParts>
 ```
 
-### alwaysFlyIfDrafted — 징집 시 자동 비행
-
+### alwaysFlyIfDrafted
 `true`로 설정하면 폰이 징집(drafted) 상태일 때 자동으로 비행 상태가 됩니다.
 
 ```xml
