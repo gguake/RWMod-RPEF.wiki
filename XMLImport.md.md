@@ -35,16 +35,6 @@ RimWorld의 `XmlInheritance` 시스템에 Harmony 패치를 적용하여, XML �
 </ThingDef>
 ```
 
-## 동작 방식
-
-1. `XmlInheritance.TryRegister()` 호출 시 Prefix 패치가 개입
-2. 노드의 `HasImport` 어트리뷰트 존재 여부 확인
-3. `HasImport="true"`이면 모든 하위 노드를 재귀적으로 순회
-4. `ImportPath` 어트리뷰트가 있는 노드를 발견하면:
-   - XPath 표현식으로 전체 XML 문서에서 대상 노드 검색
-   - 검색된 노드의 `InnerXml`을 현재 노드에 추가 (병합)
-5. 처리 후 원래의 `TryRegister` 로직이 계속 실행됨
-
 ## 주의사항
 
 - `ImportPath`는 XPath 표현식이므로 `//`, `[]`, 조건식 등을 사용할 수 있습니다
