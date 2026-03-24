@@ -22,7 +22,7 @@
 
 XML 형식은 `<BodyTypeDef>텍스처경로</BodyTypeDef>`입니다.
 
-#### 사용 예시 (RWMod-Vivi)
+#### 사용 예시
 
 ```xml
 <li Class="RPEF.PawnRenderNodeProperties_BodyOverride">
@@ -44,7 +44,7 @@ XML 형식은 `<BodyTypeDef>텍스처경로</BodyTypeDef>`입니다.
 </li>
 ```
 
-#### 사용 예시 (RWMod-NewPaniel)
+#### 사용 예시
 
 ```xml
 <li Class="RPEF.PawnRenderNodeProperties_BodyOverride">
@@ -67,7 +67,7 @@ XML 형식은 `<BodyTypeDef>텍스처경로</BodyTypeDef>`입니다.
 
 커스텀 헤드 메시를 렌더링합니다. `PawnRenderNode_Head`를 상속하며, 폰의 색상을 적용한 `Graphic_Multi`를 반환합니다.
 
-#### 사용 예시 (RWMod-NewPaniel)
+#### 사용 예시
 
 수면 시 감은 눈 오버레이 렌더링 (`PawnRenderNodeWorker_ClosedEye`와 함께 사용):
 
@@ -92,7 +92,7 @@ XML 형식은 `<BodyTypeDef>텍스처경로</BodyTypeDef>`입니다.
 
 아기/신생아 라이프 스테이지에서도 헤어를 항상 렌더링하는 노드입니다. 바닐라에서는 아기 단계에서 헤어가 표시되지 않지만, 이 노드를 사용하면 모든 단계에서 표시됩니다.
 
-#### 사용 예시 (RWMod-Vivi)
+#### 사용 예시
 
 `PawnRenderNodeWorker_CustomHair`와 함께 사용하여 `ScaleableHairDef`의 스케일도 적용:
 
@@ -135,7 +135,7 @@ XML 형식은 `<BodyTypeDef>텍스처경로</BodyTypeDef>`입니다.
 
 XML 형식은 `<BodyTypeDef>DrawData</BodyTypeDef>`입니다.
 
-#### 사용 예시 (RWMod-Vivi)
+#### 사용 예시
 
 헤드 위치를 체형별로 조정하며, `PawnRenderSubWorker_LifeStageBodySizeFactor`와 함께 사용:
 
