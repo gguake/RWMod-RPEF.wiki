@@ -8,7 +8,7 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
 
 ## ConstraintDef 정의
 
-### 단일 제약 (RWMod-NewPaniel)
+### 단일 제약
 
 종족 전용 콘텐츠를 위한 기본 제약:
 
@@ -26,7 +26,7 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
 </RPEF.ConstraintDef>
 ```
 
-### 복합 제약 (RWMod-Vivi)
+### 복합 제약
 
 여러 Constraint를 조합하여 폰 생성 규칙을 정의:
 
@@ -78,7 +78,7 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
 </RPEF.ConstraintDef>
 ```
 
-### 의류 전용 제약 (RWMod-Vivi)
+### 의류 전용 제약
 
 종족 + 체형 조합 제약:
 
@@ -104,7 +104,7 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
 </RPEF.ConstraintDef>
 ```
 
-### Hediff 차단 제약 (RWMod-Vivi)
+### Hediff 차단 제약
 
 특정 종족에서 특정 건강 상태를 차단:
 
@@ -132,7 +132,7 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
 
 `ConstraintModExtension`을 사용하여 기존 Def에 제약을 추가합니다.
 
-### 헤어 Def에 종족 제약 (RWMod-NewPaniel)
+### 헤어 Def에 종족 제약
 
 ```xml
 <HairDef Abstract="True" Name="PNL_HairBase">
@@ -147,7 +147,7 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
 </HairDef>
 ```
 
-### 헤드 타입에 종족 제약 (RWMod-NewPaniel)
+### 헤드 타입에 종족 제약
 
 ```xml
 <HeadTypeDef Abstract="True" Name="PNL_HeadBase" ParentName="AverageBase">
@@ -160,7 +160,7 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
 </HeadTypeDef>
 ```
 
-### Hediff에 종족 제약 (RWMod-NewPaniel)
+### Hediff에 종족 제약
 
 ```xml
 <HediffDef Abstract="True" Name="PNL_ModuleHediffBase">
@@ -173,7 +173,7 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
 </HediffDef>
 ```
 
-### 무기에 종족 제약 (RWMod-Vivi)
+### 무기에 종족 제약
 
 ```xml
 <ThingDef ParentName="BaseWeaponNeolithic">
@@ -203,7 +203,7 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
 </ThingDef>
 ```
 
-## 규칙 플래그 (ConstraintRuleFlag)
+## 규칙 플래그
 
 | 플래그 | 설명 |
 |---|---|
@@ -213,7 +213,7 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
 
 기본값은 `OnApplyPawn`입니다.
 
-## 제약 타입 (ConstraintType)
+## 제약 타입
 
 | 타입 | 설명 |
 |---|---|
@@ -416,23 +416,6 @@ Constraint는 `ConstraintDef`로 정의하고, 대상 Def에 `ConstraintModExten
   </recipes>
 </li>
 ```
-
-## 제약 적용 범위
-
-Constraint 시스템은 다음 상황에서 자동으로 검사됩니다:
-
-- 의류 착용 가능 여부 (`ApparelProperties.PawnCanWear`)
-- 장비 장착 가능 여부 (`EquipmentUtility.CanEquip`)
-- 헤드 타입 선택 (`Pawn_StoryTracker.TryGetRandomHeadFromSet`)
-- 스타일 아이템 선택 (`PawnStyleItemChooser.WantsToUseStyle`)
-- 배경 스토리 선택 (`PawnBioAndNameGenerator.FillBackstorySlotShuffled`)
-- 특성 부여 (`PawnGenerator.GenerateTraitsFor`, `TraitSet.GainTrait`)
-- Hediff 추가 (`Pawn_HealthTracker.AddHediff`)
-- 생각 획득 (`MemoryThoughtHandler.TryGainMemory`)
-- 레시피/청구서 실행 (`Bill.PawnAllowedToStartAnew`)
-- 제노타입 선택 (`PawnGenerator.XenotypesAvailableFor`)
-- 폰 생성 UI (`CharacterCardUtility`)
-- 의류 쌍 검증 (`PawnApparelGenerator.CanUsePair`)
 
 ## failReason
 
